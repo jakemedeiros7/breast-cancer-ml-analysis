@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breast Cancer Classification Analysis</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Breast Cancer Classification Analysis</h1>
+            <p class="subtitle">Machine Learning Approach to Medical Diagnosis</p>
+        </header>
+
+        <main>
+            <section class="overview">
+                <h2>Dataset Overview</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>569</h3>
+                        <p>Total Samples</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>30</h3>
+                        <p>Features</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>212</h3>
+                        <p>Malignant Cases</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>357</h3>
+                        <p>Benign Cases</p>
+                    </div>
+                </div>
+                <p class="description">
+                    The Wisconsin Diagnostic Breast Cancer dataset contains features computed from digitized images 
+                    of fine needle aspirates of breast masses. Features describe characteristics of cell nuclei 
+                    including radius, texture, perimeter, area, smoothness, compactness, concavity, symmetry, 
+                    and fractal dimension.
+                </p>
+            </section>
+
+            <section class="eda-section">
+                <h2>Exploratory Data Analysis</h2>
+                <p class="section-description">
+                    Comprehensive analysis of feature distributions across the entire dataset and by diagnosis class 
+                    reveals distinct patterns between malignant and benign cases.
+                </p>
+                
+                <div class="chart-grid">
+                    <div class="chart-container">
+                        <h3>Complete Dataset Distribution</h3>
+                        <img src="assets/all_data_distribution.png" alt="All data distribution" class="chart-image">
+                        <p class="chart-caption">
+                            Distribution of all 30 features across the complete dataset showing the range 
+                            and variability of each measurement.
+                        </p>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Malignant Cases</h3>
+                        <img src="assets/malignant_distribution.png" alt="Malignant distribution" class="chart-image">
+                        <p class="chart-caption">
+                            Feature distributions for malignant cases (n=212) showing characteristic patterns 
+                            associated with cancerous tissue.
+                        </p>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3>Benign Cases</h3>
+                        <img src="assets/benign_distribution.png" alt="Benign distribution" class="chart-image">
+                        <p class="chart-caption">
+                            Feature distributions for benign cases (n=357) demonstrating the distinct 
+                            characteristics of non-cancerous tissue.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="methodology-section">
+                <h2>Methodology</h2>
+                <div class="method-grid">
+                    <div class="method-card">
+                        <h3>Data Preprocessing</h3>
+                        <ul>
+                            <li>Standardization using StandardScaler</li>
+                            <li>Stratified train-test split (80/20)</li>
+                            <li>Feature scaling for optimal model performance</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h3>Model Selection</h3>
+                        <ul>
+                            <li>K-Nearest Neighbors (k=5)</li>
+                            <li>Support Vector Machine (RBF kernel)</li>
+                            <li>Logistic Regression (L2 regularization)</li>
+                        </ul>
+                    </div>
+                    <div class="method-card">
+                        <h3>Validation Strategy</h3>
+                        <ul>
+                            <li>5-fold stratified cross-validation</li>
+                            <li>Multiple performance metrics</li>
+                            <li>ROC-AUC for imbalanced dataset</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <h2>Model Performance</h2>
+                <p class="section-description">
+                    Comparative analysis of three classification algorithms evaluated using cross-validation 
+                    and independent test set performance.
+                </p>
+                
+                <div class="results-container">
+                    <div class="chart-container large">
+                        <h3>Performance Comparison</h3>
+                        <img src="assets/model_comparison.png" alt="Model comparison" class="chart-image">
+                        <p class="chart-caption">
+                            Comprehensive comparison showing cross-validation accuracy, ROC-AUC scores, 
+                            test set performance, and receiver operating characteristic curves.
+                        </p>
+                    </div>
+                    
+                    <div class="chart-container large">
+                        <h3>Classification Results</h3>
+                        <img src="assets/confusion_matrices.png" alt="Confusion matrices" class="chart-image">
+                        <p class="chart-caption">
+                            Confusion matrices displaying true vs predicted classifications for each model, 
+                            highlighting diagnostic accuracy and error patterns.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="metrics-table">
+                    <h3>Performance Metrics Summary</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Model</th>
+                                <th>CV Accuracy</th>
+                                <th>CV ROC-AUC</th>
+                                <th>Test Accuracy</th>
+                                <th>Test ROC-AUC</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>K-Nearest Neighbors</td>
+                                <td>0.925 ± 0.031</td>
+                                <td>0.962 ± 0.029</td>
+                                <td>0.930</td>
+                                <td>0.969</td>
+                            </tr>
+                            <tr>
+                                <td>Support Vector Machine</td>
+                                <td>0.956 ± 0.025</td>
+                                <td>0.993 ± 0.010</td>
+                                <td>0.965</td>
+                                <td>0.995</td>
+                            </tr>
+                            <tr class="highlight-row">
+                                <td>Logistic Regression</td>
+                                <td>0.951 ± 0.025</td>
+                                <td>0.988 ± 0.014</td>
+                                <td>0.965</td>
+                                <td>0.996</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="insights-section">
+                <h2>Key Findings</h2>
+                <div class="insights-grid">
+                    <div class="insight-card">
+                        <h3>Model Performance</h3>
+                        <p>
+                            All three models demonstrated excellent performance with test accuracies exceeding 93%. 
+                            Support Vector Machine and Logistic Regression achieved the highest performance with 
+                            96.5% accuracy and ROC-AUC scores above 0.99.
+                        </p>
+                    </div>
+                    <div class="insight-card">
+                        <h3>Feature Discrimination</h3>
+                        <p>
+                            Clear distributional differences between malignant and benign cases across multiple 
+                            features, particularly in measurements related to cell nucleus size, texture, and shape 
+                            irregularity.
+                        </p>
+                    </div>
+                    <div class="insight-card">
+                        <h3>Clinical Relevance</h3>
+                        <p>
+                            High sensitivity and specificity across models suggest strong potential for clinical 
+                            decision support, with minimal false negatives critical for cancer detection scenarios.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Analysis conducted using scikit-learn machine learning framework with standardized evaluation metrics.</p>
+        </footer>
+    </div>
+</body>
+</html>
